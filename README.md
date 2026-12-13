@@ -1,40 +1,69 @@
-# 武蔵配列 (Takezo Layout)
+# my-karabiner-settings
 
-## 基本配列
+個人用の Karabiner-Elements 設定（`karabiner.json`）です。
 
-![](images/img6.png)
+MacBook 内蔵キーボード（US 配列）専用です。基本配列（Layer 0）のルールには `device_if` 条件（`vendor_id` 1452 / `product_id` 834）を設定しており、内蔵キーボードだけに効きます。外付けキーボードには効きません。
 
-## レイヤー 2
+## 配列
 
-![](images/img8.png)
-![](images/img10.png)
+### Layer 0（基本配列）
 
-## レイヤー 2 ＋ shift キー
+![](images/layer0.svg)
 
-![](images/img11.png)
+- キー全体を左上に 1 段ずらしたような配置で、数字の段に QWERTY の上段、Q の段に A の段、A の段に Z の段の文字が来ます（例: 物理キー `` ` `` → `Q`、`tab` → `A`、`caps` → `Z`）。
+- 物理 `I`: 単押しで `H`、長押しで右 `shift`
+- 物理 `M`: 単押しで `space`、長押しで `control`
+- 物理 `V`: `command`、物理 `,`: `shift`、物理 `]`: `delete`（⌫）、物理 `R`: `tab`、物理 `O`: 左クリック
+- 物理 `X` を押している間は Layer 3、物理 `C` を押している間は Layer 1 になります。
+- いくつかのキーは無効化しています（画像で灰色）。
 
-## レイヤー 1
+### Layer 1（物理 C を押している間）
 
-![](images/img7.png)
-![](images/img12.png)
+![](images/layer1.svg)
 
-このガイドでは、武蔵配列 (Takezo Layout)の Karabiner 設定を導入する手順を説明します。
+- 矢印キー（物理 `2` / `Q` / `W` / `E` が ↑ / ← / ↓ / →）
+- `esc`（物理 `tab`）
+- 左右クリック
+- `⌘[` / `⌘]`
+- `⇧⌘4` / `⇧⌘5`（スクリーンショット）
+- 英数 / かな（物理 `M` / `,`）など
 
-## 前提条件
+### Layer 3（物理 X を押している間）
 
-1. macOS 10.12 以降がインストールされていること。
-2. Karabiner Elements がインストールされていること。
+![](images/layer3.svg)
 
-## インストール手順
+- 数字（物理 `tab`〜`R` が `1`〜`5`、`I`〜`]` が `6`〜`0`）
+- 記号（`` ! / \ ; ' - = ` , . [ ] ``）
 
-1. このリポジトリをクローンするか、ZIP ファイルとしてダウンロードして解凍します。
+### 画像の見方
 
-2. Karabiner-Elements をインストールする
-   ![](images/img1.png)
+- 各キーの左上の小さい文字が物理キー、中央の大きい文字が入力される文字です。
+- 灰色のキーは無効、点線のキーは Layer 0 と同じ動作です。
 
-3. Karabiner-Elements を開き、「Misc」の「Export & Inport」からダウンロードした karabiner.json をアップロードする
+## 導入手順
 
-   ![](images/img2.png)
+前提: macOS と Karabiner-Elements がインストールされていること。
 
-設定が反映されていれば OK
+1. このリポジトリをクローンするか、ZIP でダウンロードして解凍します。
+2. Karabiner-Elements をインストールします。
+
+![](images/img1.png)
+
+3. Karabiner-Elements を開き、「Misc」の「Export & Import」から `karabiner.json` を読み込みます。
+
+![](images/img2.png)
+
+設定が反映されていれば OK です。
+
 ![](images/img3.png)
+
+## 設定を更新するとき
+
+配列画像（`images/layer0.svg`、`images/layer1.svg`、`images/layer3.svg`）は `scripts/render_layout.py` が `karabiner.json` から生成します。Python 3 の標準ライブラリのみで動作します。`karabiner.json` を更新したら、`python3 scripts/render_layout.py` を実行して画像を作り直します。
+
+ローカル設定をリポジトリに反映する手順は次のとおりです。
+
+```sh
+cp ~/.config/karabiner/karabiner.json .
+python3 scripts/render_layout.py
+```
